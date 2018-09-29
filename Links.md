@@ -1,5 +1,5 @@
 ## Ubuntu
-[How to Install Ubuntu 18.04 LTS (Bionic Beaver) Minimal Server](https://www.howtoforge.com/tutorial/ubuntu-lts-minimal-server)
+* [How to Install Ubuntu 18.04 LTS (Bionic Beaver) Minimal Server](https://www.howtoforge.com/tutorial/ubuntu-lts-minimal-server)
 
 
 ### ISPConfig
