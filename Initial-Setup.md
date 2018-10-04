@@ -24,6 +24,42 @@ Wenn Sie aus irgendeinem Grund Ihr Root-Konto aktiviert haben und es wieder deak
 
 `sudo passwd -dl root`
 
+## Create the RSA Key Pair
+The first step is to create a key pair on the client machine (usually your computer):
+
+`ssh-keygen -b 4096`
+
+
+## Copying Public Key Using `ssh-copy-id`
+
+`ssh-copy-id username@remote_host`
+
+You may see the following message:
+
+Output
+The authenticity of host '203.0.113.1 (203.0.113.1)' can't be established.
+ECDSA key fingerprint is fd:fd:d4:f9:77:fe:73:84:e1:55:00:ad:d6:6d:22:fe.
+Are you sure you want to continue connecting (yes/no)? yes
+This means that your local computer does not recognize the remote host. This will happen the first time you connect to a new host. Type "yes" and press ENTER to continue.
+
+Next, the utility will scan your local account for the id_rsa.pub key that we created earlier. When it finds the key, it will prompt you for the password of the remote user's account:
+
+Output
+/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+/usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
+username@203.0.113.1's password:
+Type in the password (your typing will not be displayed for security purposes) and press ENTER. The utility will connect to the account on the remote host using the password you provided. It will then copy the contents of your ~/.ssh/id_rsa.pub key into a file in the remote account's home ~/.ssh directory called authorized_keys.
+
+You should see the following output:
+
+Output
+Number of key(s) added: 1
+
+Now try logging into the machine, with:   "ssh 'username@203.0.113.1'"
+and check to make sure that only the key(s) you wanted were added.
+At this point, your id_rsa.pub key has been uploaded to the remote account. You can continue on to Step 3.
+
+
 ## If the Root Account Uses SSH Key Authentication
 If you logged in to your root account using SSH keys, then password authentication is disabled for SSH. You will need to add a copy of your local public key to the new user's `~/.ssh/authorized_keys` file to log in successfully.
 
