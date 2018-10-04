@@ -61,7 +61,40 @@ At this point, your id_rsa.pub key has been uploaded to the remote account. You 
 
 ### Automating Initial Server Setup with Ubuntu 18.04
 
-Running the Script After Provisioning
+Introduction
+When you first create a new Ubuntu 18.04 server, there are a few configuration steps that you should take early on as part of the basic setup. This will increase the security and usability of your server and will give you a solid foundation for subsequent actions.
+
+While you can complete these steps manually, sometimes it can be easier to script the processes to save time and eliminate human error. This guide explains how to use a script to automate the steps in the initial server setup guide.
+
+#### What Does the Script Do?
+This script is an alternative to manually running through the procedure outlined in the Ubuntu 18.04 initial server setup guide and the guide on setting up SSH keys on Ubuntu 18.04.
+
+The following variables affect how the script is run:
+
+`USERNAME`: The name of the regular user account to create and grant sudo privileges to.
+`COPY_AUTHORIZED_KEYS_FROM_ROOT`: Whether to copy the SSH key assets from the root account to the new sudo account.
+`OTHER_PUBLIC_KEYS_TO_ADD`: An array of strings representing other public keys to add to the sudo-enabled account. This can optionally be used in addition to or instead of copying the keys from the root account.
+You should update these variables as needed before running the script.
+
+When the script runs, the following actions are performed:
+
+Create a regular user account with sudo privileges using the name specified by the USERNAME variable.
+
+Configure the initial password state for the new account:
+
+If the server was configured for password authentication, the original, generated administrative password is moved from the root account to the new sudo account. The password for the root account is then locked.
+If the server was configured for SSH key authentication, a blank password is set for the sudo account.
+The sudo user's password is marked as expired so that it must be changed upon first login.
+The authorized_keys file from the root account is copied over to the sudo user if COPY_AUTHORIZED_KEYS_FROM_ROOT is set to true.
+Any keys defined in `OTHER_PUBLIC_KEYS_TO_ADD` are added to the sudo user's authorized_keys file.
+Password-based SSH authentication is disabled for the root user.
+The UFW firewall is enabled with SSH connections permitted.
+
+#### How To Use the Script
+
+The script can be run in two ways: by adding it to the server's user data field during creation or by logging in as root and executing it after provisioning.
+
+#### Running the Script After Provisioning
 
 `curl -L https://raw.githubusercontent.com/do-community/automated-setups/master/Ubuntu-18.04/initial_server_setup.sh -o /tmp/initial_setup.sh`
 
@@ -71,8 +104,13 @@ Inspect the script to ensure that it downloaded properly and update any variable
 
 Once satisfied, run the script manually using bash:
 
-`bash /tmp/initial_setup.sh`
+`bash /tmp/initial_setup.sh username`
 
 You should be able to log in using the sudo-enabled user to complete any further configuration.
 
+### The Script Contents
+
+* [https://raw.githubusercontent.com/PageSpeedPlus/ubuntu/master/home/tools/initial_setup.sh](https://raw.githubusercontent.com/PageSpeedPlus/ubuntu/master/home/tools/initial_setup.sh)
+
+You can find the initial server setup script in the [automated-setups repository](https://github.com/do-community/automated-setups/blob/master/Ubuntu-18.04/initial_server_setup.sh) in the DigitalOcean Community GitHub organization. To copy or download the script contents directly, click the Raw button towards the top of the script, or [click here to view the raw contents directly](https://raw.githubusercontent.com/PageSpeedPlus/ubuntu/master/home/tools/initial_setup.sh).
 
