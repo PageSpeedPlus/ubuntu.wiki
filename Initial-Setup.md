@@ -8,6 +8,22 @@ As root, run this command to add your new user to the sudo group (substitute the
 
 `usermod -aG sudo ubuntu`
 
+### Zum Benutzer `ubuntu` wechseln
+
+`su ubuntu`
+
+### Root Privilegien erhalten
+
+`sudo -s`
+
+Geben Sie nun das Passwort des Benutzer `ubuntu` ein
+
+## Deaktivieren Sie Ihr Root-Konto.
+
+Wenn Sie aus irgendeinem Grund Ihr Root-Konto aktiviert haben und es wieder deaktivieren möchten, verwenden Sie den folgenden Befehl im Terminal.....
+
+`sudo passwd -dl root`
+
 ## If the Root Account Uses SSH Key Authentication
 If you logged in to your root account using SSH keys, then password authentication is disabled for SSH. You will need to add a copy of your local public key to the new user's `~/.ssh/authorized_keys` file to log in successfully.
 
