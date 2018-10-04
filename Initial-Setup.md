@@ -59,26 +59,20 @@ Now try logging into the machine, with:   "ssh 'username@203.0.113.1'"
 and check to make sure that only the key(s) you wanted were added.
 At this point, your id_rsa.pub key has been uploaded to the remote account. You can continue on to Step 3.
 
+### Automating Initial Server Setup with Ubuntu 18.04
 
-## If the Root Account Uses SSH Key Authentication
-If you logged in to your root account using SSH keys, then password authentication is disabled for SSH. You will need to add a copy of your local public key to the new user's `~/.ssh/authorized_keys` file to log in successfully.
+Running the Script After Provisioning
 
-Since your public key is already in the root account's `~/.ssh/authorized_keys` file on the server, we can copy that file and directory structure to our new user account in our existing session.
+`curl -L https://raw.githubusercontent.com/do-community/automated-setups/master/Ubuntu-18.04/initial_server_setup.sh -o /tmp/initial_setup.sh`
 
-The simplest way to copy the files with the correct ownership and permissions is with the `rsync `command. This will copy the root user's `.ssh` directory, preserve the permissions, and modify the file owners, all in a single command. Make sure to change the highlighted portions of the command below to match your regular user's name:
+Inspect the script to ensure that it downloaded properly and update any variables that you wish to change:
 
-Note: The rsync command treats sources and destinations that end with a trailing slash differently than those without a trailing slash. When using rsync below, be sure that the source directory (`~/.ssh`) does not include a trailing slash (check to make sure you are not using `~/.ssh/`).
+`nano /tmp/initial_setup.sh`
 
-If you accidentally add a trailing slash to the command, rsync will copy the contents of the root account's `~/.ssh` directory to the sudo user's home directory instead of copying the entire `~/.ssh` directory structure. The files will be in the wrong location and SSH will not be able to find and use them.
+Once satisfied, run the script manually using bash:
 
-`rsync --archive --chown=sammy:sammy ~/.ssh /home/sammy`
+`bash /tmp/initial_setup.sh`
 
-Now, open up a new terminal session and using SSH with your new username:
+You should be able to log in using the sudo-enabled user to complete any further configuration.
 
-`ssh sammy@your_server_ip`
 
-You should be logged in to the new user account without using a password. Remember, if you need to run a command with administrative privileges, type sudo before it like this:
-
-`sudo command_to_run`
-
-You will be prompted for your regular user password when using sudo for the first time each session (and periodically afterwards).
