@@ -59,14 +59,15 @@ Now try logging into the machine, with:   "ssh 'username@203.0.113.1'"
 and check to make sure that only the key(s) you wanted were added.
 At this point, your id_rsa.pub key has been uploaded to the remote account. You can continue on to Step 3.
 
-### Automating Initial Server Setup with Ubuntu 18.04
+## Automating Initial Server Setup with Ubuntu 18.04
 
 Introduction
+
 When you first create a new Ubuntu 18.04 server, there are a few configuration steps that you should take early on as part of the basic setup. This will increase the security and usability of your server and will give you a solid foundation for subsequent actions.
 
 While you can complete these steps manually, sometimes it can be easier to script the processes to save time and eliminate human error. This guide explains how to use a script to automate the steps in the initial server setup guide.
 
-#### What Does the Script Do?
+### What Does the Script Do?
 This script is an alternative to manually running through the procedure outlined in the Ubuntu 18.04 initial server setup guide and the guide on setting up SSH keys on Ubuntu 18.04.
 
 The following variables affect how the script is run:
@@ -90,7 +91,7 @@ Any keys defined in `OTHER_PUBLIC_KEYS_TO_ADD` are added to the sudo user's auth
 Password-based SSH authentication is disabled for the root user.
 The UFW firewall is enabled with SSH connections permitted.
 
-#### How To Use the Script
+### How To Use the Script
 
 The script can be run in two ways: by adding it to the server's user data field during creation or by logging in as root and executing it after provisioning.
 
