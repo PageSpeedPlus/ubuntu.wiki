@@ -4,31 +4,41 @@ Das im offiziellen Ubuntu-Repository verfügbare Docker-Installationspaket ist m
 
 Aktualisieren Sie zunächst Ihre bestehende Liste der Pakete:
 
-`apt update`
+```bash
+apt update
+```
 
 Als nächstes installieren Sie ein paar Voraussetzungpakete, die es apt ermöglichen, Pakete über HTTPS zu verwenden:
 
-`apt install apt-transport-https ca-certificates curl software-properties-common`
+```bash
+apt install apt-transport-https ca-certificates curl software-properties-common
+```
 
 Fügen Sie dann den GPG-Schlüssel für das offizielle Docker-Repository zu Ihrem System hinzu:
 
-`curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -`
+```bash
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+```
 
 Fügen Sie das Docker-Repository zu den APT-Quellen hinzu:
 
-`add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable".`
+```bash
+add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable".
+```
 
 Aktualisieren Sie anschließend die Paketdatenbank mit den Docker-Paketen aus dem neu hinzugefügten Repo:
 
-`apt update`
+```bash
+apt update`
 
 Stellen Sie sicher, dass Sie im Begriff sind, aus dem Docker repo anstelle des standardmäßigen Ubuntu repo zu installieren:
 
-`apt-cache policy docker-ce`
+```bash
+apt-cache policy docker-ce`
 
 Sie werden eine solche Ausgabe sehen, obwohl die Versionsnummer für Docker unterschiedlich sein kann:
 
-Output von `apt-cache policy docker-ce`
+**Output:**
 
 ```bash
 docker-ce:
@@ -43,15 +53,19 @@ Beachten Sie, dass docker-ce nicht installiert ist, aber der Kandidat für die I
 
 Schließlich installieren Sie Docker:
 
-`apt install docker-ce`
+```bash
+apt install docker-ce
+```
 
 Docker sollte nun installiert, der Daemon gestartet und der Prozess beim Booten gestartet werden. Überprüfen Sie, ob es läuft:
 
-`systemctl status docker`
+```bash
+systemctl status docker
+```
 
 Die Ausgabe sollte ähnlich wie folgt sein und zeigen, dass der Dienst aktiv ist und läuft:
 
-Output:
+**Output:**
 
 ```bash
 ● docker.service - Docker Application Container Engine
