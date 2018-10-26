@@ -29,12 +29,14 @@ add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bi
 Aktualisieren Sie anschließend die Paketdatenbank mit den Docker-Paketen aus dem neu hinzugefügten Repo:
 
 ```bash
-apt update`
+apt update
+```
 
 Stellen Sie sicher, dass Sie im Begriff sind, aus dem Docker repo anstelle des standardmäßigen Ubuntu repo zu installieren:
 
 ```bash
-apt-cache policy docker-ce`
+apt-cache policy docker-ce
+```
 
 Sie werden eine solche Ausgabe sehen, obwohl die Versionsnummer für Docker unterschiedlich sein kann:
 
