@@ -31,3 +31,6 @@ nano ~/.gitconfig
 ```
 
 Es gibt viele andere Optionen, die Sie einstellen können, aber das sind die beiden wesentlichen, die benötigt werden. Wenn Sie diesen Schritt überspringen, werden Sie wahrscheinlich Warnungen sehen, wenn Sie sich auf Git festlegen. Das macht Ihnen mehr Arbeit, denn dann müssen Sie die Commits, die Sie mit den korrigierten Informationen gemacht haben, überarbeiten.
+
+
+* [https://www.digitalocean.com/community/tutorials/how-to-use-git-effectively](https://www.digitalocean.com/community/tutorials/how-to-use-git-effectively)
