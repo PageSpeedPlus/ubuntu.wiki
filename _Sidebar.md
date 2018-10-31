@@ -8,6 +8,8 @@
 
 * [Git](https://github.com/PageSpeedPlus/ubuntu/wiki/Git)
 
-### [Metrics & Benchmarks](Metrics & Benchmarks)
-
-* 
+### [Metrics & Benchmarks](https://github.com/PageSpeedPlus/ubuntu/wiki/Metrics-&-Benchmarks)
+* **NGiNX**
+  * [NGiNX Amplify](https://github.com/PageSpeedPlus/ubuntu/wiki/Metrics-&-Benchmarks#nginx-amplify)
+* **PHP**
+  * [PHP benchmark Script](https://github.com/PageSpeedPlus/ubuntu/wiki/Metrics-&-Benchmarks#php-benchmark-script)
