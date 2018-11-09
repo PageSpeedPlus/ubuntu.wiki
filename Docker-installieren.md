@@ -23,7 +23,7 @@ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 Fügen Sie das Docker-Repository zu den APT-Quellen hinzu:
 
 ```bash
-add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable".
+add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable"
 ```
 
 Aktualisieren Sie anschließend die Paketdatenbank mit den Docker-Paketen aus dem neu hinzugefügten Repo:
