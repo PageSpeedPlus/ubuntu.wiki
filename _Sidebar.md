@@ -8,6 +8,10 @@
 
 * [Git](https://github.com/PageSpeedPlus/ubuntu/wiki/Git)
 
+### CloudFlare
+
+* [Nginx CloudFlare Real IP](https://github.com/PageSpeedPlus/ubuntu/wiki/nginx-cloudflare-real-ip)
+
 ### [Metrics & Benchmarks](https://github.com/PageSpeedPlus/ubuntu/wiki/Metrics-&-Benchmarks)
 * **NGiNX**
   * [NGiNX Amplify](https://github.com/PageSpeedPlus/ubuntu/wiki/Metrics-&-Benchmarks#nginx-amplify)
