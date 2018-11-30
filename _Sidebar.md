@@ -8,6 +8,7 @@
 ### Tutorial
 
 * [Git](https://github.com/PageSpeedPlus/ubuntu/wiki/Git)
+* [Fail2Ban](https://github.com/PageSpeedPlus/ubuntu/wiki/Fail2Ban)
 
 ### CloudFlare
 
