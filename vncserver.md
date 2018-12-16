@@ -1,4 +1,4 @@
-# Complete Ubuntu Remote Desktop Guide
+# Ubuntu VNC Server - Ein Remote Desktop Guide
 
 
 ## STEP 1: PREPARE YOUR SYSTEM FOR UBUNTU VNC SETUP
@@ -238,3 +238,7 @@ Now you will be able to start and stop VNC server using the following commands:
 systemctl start vncserver@1.service
 systemctl stop vncserver@1.service
 ```
+
+**Weiterführende Links:**
+
+- [Setup VNC Server on Ubuntu: Complete Ubuntu Remote Desktop Guide](https://www.smarthomebeginner.com/setup-vnc-server-on-ubuntu-linux/)
