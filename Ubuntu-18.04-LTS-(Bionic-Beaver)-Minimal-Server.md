@@ -2,7 +2,14 @@
 
 Dieses Tutorial zeigt die Installation eines Ubuntu 18.04 LTS Minimal-Servers im Detail mit vielen Screenshots. Der Zweck des Leitfadens ist es, die Basisinstallation von Ubuntu 18.04 LTS zu zeigen, die als Grundlage für unsere anderen Ubuntu-Tutorials verwendet werden kann, hier bei howtoforge wie unsere perfekten Serveranleitungen. Dieses Tutorial verwendet den LTS-Zweig, der 5 Jahre lang Updates von Ubuntu erhält und für die Verwendung auf Servern empfohlen wird.
 
-## 1. Anforderungen
+**Inhaltsverzeichnis:**
+- [Ubuntu 18.04 ISO - Minimal Installation](#Ubuntu 18.04 ISO - Minimal Installation)
+- [Installation des SSH-Servers und eines Shell-basierten Editors](#Installation des SSH-Servers und eines Shell-basierten Editors)
+- [Hostname lokal & extern setzten](#Hostname lokal & extern setzten)
+- [Konfigurieren des Netzwerks mit einer statische IP Adresse (Optional)](#Konfigurieren des Netzwerks mit einer statische IP Adresse (Optional))
+
+
+### Ubuntu 18.04 ISO - Minimal Installation
 
 Um einen Ubuntu-Server zu installieren, benötigen Sie die folgenden Voraussetzungen:
 
@@ -108,51 +115,80 @@ Die Installation wird fortgesetzt:
 
 Wählen Sie Ja, wenn Sie gefragt werden Installieren Sie den GRUB-Bootloader in den Master-Boot-Record?:
 
-##  4. Erste Anmeldung
 
-Melden Sie sich nun auf der Shell (oder remote per SSH) auf dem Server als Benutzer "Administrator" an. Der Benutzername kann sich unterscheiden, wenn Sie bei der Einrichtung einen anderen Namen gewählt haben.
+## Ubuntu 18.04 Template - Minimal Installation
 
-![First Login on Ubuntu 18.04 LTS](https://www.howtoforge.com/images/ubuntu-18.04-bionic-beaver-minimal-server/ubuntu-server-18-04_32.png)]
+Hier bei handelt es sich um OS Templates welche in Virtualisierungsclouds als Standart Setup dem Kunden ausgeliefert werden. Diese Server müssen zuerst noch fertig installiert werden bevor sich diese für den Live Einsatz eigne
 
-## 5. Root-Privilegien erhalten
 
-Nach dem Neustart können Sie sich mit Ihrem zuvor erstellten Benutzernamen (z.B. Administrator) anmelden. Da wir alle Schritte dieses Tutorials mit `root`-Rechten ausführen müssen, können wir entweder alle Befehle in diesem Tutorial mit der Zeichenkette `sudo` voranstellen, oder wir werden jetzt durch Eingabe `root`:
+### Installation des SSH-Servers und eines Shell-basierten Editors
 
-```bash
-sudo -s
-```
-
-(Sie können auch den Root-Login aktivieren, indem Sie ihn ausführen.)
-
-```bash
-sudo passwd root
-```
-
-Und Root ein Passwort geben. Sie können sich dann direkt als root anmelden, aber dies wird von den Ubuntu-Entwicklern und der Community aus verschiedenen Gründen verpönt. 
-
-Siehe: [https://help.ubuntu.com/community/RootSudo](https://help.ubuntu.com/community/RootSudo)
-
-## Installation des SSH-Servers (optional)
+Hier werden wir zwei textbasierte Editoren installieren. Der Nano-Editor ist für Anfänger einfacher zu bedienen, während andere den traditionellen vi/vim-Editor bevorzugen. Das standardmäßige vi-Programm hat ein seltsames Verhalten unter Ubuntu und Debian; um dies zu beheben, installieren wir `vim-nox`.
 
 Wenn Sie den OpenSSH-Server während der obigen Systeminstallation nicht installiert haben, können Sie dies jetzt tun:
 
 ```bash
-apt-get install ssh openssh-server
+apt-get -y install ssh openssh-server nano vim-nox
 ```
 
 Von nun an können Sie einen SSH-Client wie PuTTY verwenden und sich von Ihrem Arbeitsplatzrechner aus mit Ihrem Ubuntu 18.04 (Bionic Beaver) Server verbinden.
 
-## 7. Installieren eines Shell-basierten Editors (Optional)
 
-Hier werden wir zwei textbasierte Editoren installieren. Der Nano-Editor ist für Anfänger einfacher zu bedienen, während andere den traditionellen vi/vim-Editor bevorzugen. Das standardmäßige vi-Programm hat ein seltsames Verhalten unter Ubuntu und Debian; um dies zu beheben, installieren wir `vim-nox`:
+### Hostname lokal & extern setzten
+
+Der erste Befehl setzt den Hostnamen "server1" in der Datei /etc/hostname. Diese Datei wird vom System beim Booten gelesen. Der zweite Befehl setzt den Hostnamen in der aktuellen Sitzung, so dass wir den Server nicht neu starten müssen, um den Hostnamen anzuwenden. Alternativ zu den beiden obigen Befehlen können Sie den Befehl hostnamectl verwenden, der Teil des Systempakets ist.
+
+Ersetzte alle `'ngx'` mit deinem Hostnamen.
 
 ```bash
-apt-get -y install nano vim-nox
+echo ngx > /etc/hostname hostname ngx && hostnamectl set-hostname ngx
 ```
 
-## 8. Konfigurieren des Netzwerks
+Dann editiere `/etc/hosts`.
+
+```bash
+nano /etc/hosts
+```
+
+Lass es so aussehen:
+
+```bash
+127.0.0.1       localhost
+80.241.111.111  ngx.page-speed.ninja    ngx
+
+# The following lines are desirable for IPv6 capable hosts
+::1     localhost ip6-localhost ip6-loopback
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+80.241.111.111  ngx.page-speed.ninja    ngx
+```
+Speichere die Datei und prüfe nun Ubuntus Ausgabe.
+
+```bash
+hostname 
+hostname -f
+```
+
+Der erste Befehl gibt den lokalen Hostnamen zurück, während der zweite Befehl den voll qualifizierten Domänennamen (fqdn) anzeigt. Die Ausgabe sollte etwa so aussehen:
+
+```bash
+root@server1:# hostname
+server1
+root@server1:# hostname -f
+server1.example.com
+```
+
+Nun ist Ubuntu von der Minimal ISO sowie auch dem Template bereit genutzt zu werden. Dies ist das absolute Minimum an Konfiguration welches benötigt wird um weiter Software zuverlässig betreiben zu können.
+
+### Konfigurieren des Netzwerks mit einer statische IP Adresse
 
 Da der Ubuntu-Installer unser System konfiguriert hat, um seine Netzwerkeinstellungen über DHCP zu erhalten, müssen wir das jetzt ändern, da ein Server eine statische IP-Adresse haben sollte. Wenn Sie die DHCP-basierte Netzwerkkonfiguration beibehalten möchten, dann überspringen Sie dieses Kapitel. In Ubuntu 18.04 ist das Netzwerk mit Netplan konfiguriert und die Konfigurationsdatei ist `/etc/netplan/01-netcfg.yaml`. Die traditionelle Netzwerkkonfigurationsdatei `/etc/network/interfaces` wird nicht mehr verwendet. Bearbeiten Sie `/etc/netplan/01-netcfg.yaml` und passen Sie es Ihren Bedürfnissen an (in diesem Beispiel werde ich die IP-Adresse 192.168.1.100 und die DNS-Server 1.1.1.1, 8.8.8.8 . verwenden.
+
+Lassen sie die verwendete Netzwerkkarte anzeigen:
+
+```bash
+ifconfig -a
+```
 
 Öffnen Sie die Netzwerkkonfigurationsdatei mit `nano`:
 
@@ -196,55 +232,6 @@ Starten Sie dann Ihr Netzwerk neu, um die Änderungen zu übernehmen:
 
 ```bash
 netplan generatesudo netplan apply
-```
-
-Dann editiere `/etc/hosts`.
-
-```bash
-nano /etc/hosts
-```
-
-Lass es so aussehen:
-
-```bash
-127.0.0.1 localhost  
-192.168.1.100 server1.example.com server1
-  
-# Folgende Zeilen sind für IPv6 fähige Hosts wünschenswert
-::1 localhost ip6-localhost ip6-loopback  
-ff02::1 ip6-allnodes  
-ff02::2 ip6-allrouters
-```
-
-Nun werden wir den Hostnamen unserer Maschine wie folgt ändern:
-
-```bash
-echo server1 > /etc/hostname hostname server1
-```
-
-
-Der erste Befehl setzt den Hostnamen "server1" in der Datei /etc/hostname. Diese Datei wird vom System beim Booten gelesen. Der zweite Befehl setzt den Hostnamen in der aktuellen Sitzung, so dass wir den Server nicht neu starten müssen, um den Hostnamen anzuwenden.
-
-Alternativ zu den beiden obigen Befehlen können Sie den Befehl hostnamectl verwenden, der Teil des Systempakets ist.
-
-```bash
-hostnamectl set-hostname server1
-```
-
-Laufen Sie danach:
-
-```bash
-hostname 
-hostname -f
-```
-
-Der erste Befehl gibt den kurzen Hostnamen zurück, während der zweite Befehl den voll qualifizierten Domänennamen (fqdn) anzeigt:
-
-```bash
-root@server1:# hostname
-server1
-root@server1:# hostname -f
-server1.example.com
 ```
 
 Herzlichen Glückwunsch! Jetzt haben wir ein grundlegendes Ubuntu 18.04 Server-Setup, das eine solide Basis für alle Arten von Ubuntu Server-Setups bietet. 
