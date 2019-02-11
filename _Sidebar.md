@@ -9,8 +9,7 @@
 ### Tutorial
 
 * [Git](https://github.com/PageSpeedPlus/ubuntu/wiki/Git)
-* [Security](https://github.com/PageSpeedPlus/ubuntu/wiki/Security)
-  * [Fail2Ban](https://github.com/PageSpeedPlus/ubuntu/wiki/Fail2Ban)
+* [Fail2Ban](https://github.com/PageSpeedPlus/ubuntu/wiki/Fail2Ban)
 
 ### Hosting Server
 
