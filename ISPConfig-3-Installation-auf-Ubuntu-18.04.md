@@ -6,10 +6,11 @@ Die Installation funktioniert nur auf einem frischen Server. Wenn Sie also berei
 
 ### _Inhaltsverzeichnis:_
 
-* [1. Minimal Setup](#minimal-setup)
 * [2. Komplette Installation aktualisiern](#komplette-installation-aktualisiern)
 * [3. Non-Root-User mit sudo Privilegien erstellen](#non-root-user-mit-sudo-privilegien-erstellen)
 * [4. Hostnamen setzten](#hostnamen-setzten)
+* [1. Minimal Setup](#minimal-setup)
+
   * [4.1. Interner Hostname](#interner-hostname)
   * [4.2. Externer Hostname](#externer-hostname)
   * [4.3. Kontrolle](#kontrolle)
