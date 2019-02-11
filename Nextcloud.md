@@ -1,12 +1,14 @@
-# Nextcloud Installation auf Ubuntu Server 18.04
+# Nextcloud Installation auf Ubuntu 18.04
 
-## Nextcloud mit SNAP auf Ubuntu Server 18.04 installieren
+
+## Nextcloud mit SNAP installieren
 
 ### Installation von SNAP
 
 ```bash
 apt update && apt install snapd
 ```
+
 
 ### Installation von Nextcloud via SNAP
 
@@ -49,7 +51,7 @@ Snaps can define interfaces they support, which consist of a slot and plug that,
 snap interfaces nextcloud
 ```
 
-Output
+Output:
 
 ```bash
 Slot           Plug
@@ -60,7 +62,9 @@ Slot           Plug
 
 To learn about all of the specific services and apps that this snap provides, you can take a look at the snap definition file by typing:
 
--   cat /snap/nextcloud/current/meta/snap.yaml
+```bash
+cat /snap/nextcloud/current/meta/snap.yaml
+```
 
 This will allow you to see the individual components included within the snap, if you need help with debugging.
 
@@ -76,7 +80,7 @@ nextcloud.manual-install sammy password
 
 The following message indicates that Nextcloud has been configured correctly:
 
-Output
+Output:
 
 ```bash
 Nextcloud is not installed - only a limited number of commands are available
@@ -119,7 +123,7 @@ If we query the trusted domains again, we will see that we now have two entries:
 nextcloud.occ config:system:get trusted_domains
 ```
 
-Output
+Output:
 
 ```bash
 localhost
@@ -154,9 +158,9 @@ nextcloud.enable-https lets-encrypt
 
 You will first be asked whether your server meets the conditions necessary to request a certificate from the Let’s Encrypt service:
 
-Output
+Output:
 
-```
+```bash
 In order for Let's Encrypt to verify that you actually own the
 domain(s) for which you're requesting a certificate, there are a
 number of requirements of which you need to be aware:
@@ -180,11 +184,9 @@ number of requirements of which you need to be aware:
 Have you met these requirements? (y/n)
 ```
 
-Type **y** to continue.
+Type **y** to continue. Next, you will be asked to provide an email address to use for recovery operations:
 
-Next, you will be asked to provide an email address to use for recovery operations:
-
-Output
+Output:
 
 ```
 Please enter an email address (for urgent notices or key recovery): your_email@domain.com
@@ -192,7 +194,7 @@ Please enter an email address (for urgent notices or key recovery): your_email@d
 
 Finally, enter the domain name associated with your Nextcloud server:
 
-Output
+Output:
 
 ```bash
 Please enter your domain name(s) (space-separated): example.com
@@ -200,7 +202,7 @@ Please enter your domain name(s) (space-separated): example.com
 
 Your Let’s Encrypt certificate will be requested and, provided everything went well, the internal Apache instance will be restarted to immediately implement SSL:
 
-Output
+Output:
 
 ```bash
 Attempting to obtain certificates... done
@@ -230,12 +232,14 @@ The above output indicates that Nextcloud generated and enabled a self-signed ce
 
 Now that the interface is secure, open the web ports in the firewall to allow access to the web interface:
 
-    ufw allow 80,443/tcp
+```bash
+ufw allow 80,443/tcp
+```
 
 You are now ready to log into Nextcloud for the first time.
 
 
-## Nextcloud mit Nginx auf Ubuntu Server 18.04 installieren
+## Nextcloud mit Nginx installieren
 
 ### On this page
 
@@ -257,8 +261,8 @@ In this tutorial, we will show you how to install and configure the latest Nextc
 
 ## Prerequisites
 
--   Ubuntu 18.04
--   Root privileges
+- **Ubuntu 18.04**
+- **Root privileges**
 
 ## What we will do
 
@@ -303,8 +307,9 @@ In this tutorial, we will be using the PHP7.1-FPM for nextcloud. We will be usin
 
 Install the 'software-properties-common' package and add the 'ondrej PHP' PPA repository by running the following commands.
 
-```
-sudo apt install software-properties-common -ysudo add-apt-repository ppa:ondrej/php -y
+```bash
+apt install software-properties-common -y
+add-apt-repository ppa:ondrej/php -y
 ```
 
 **Note:**
@@ -313,33 +318,32 @@ On Ubuntu 18.04, the 'add-apt-repository' command will automatically update the 
 
 Now install PHP7.1 and PHP7.1-FPM with all extensions needed using the single apt command below.
 
-```
-sudo apt install php7.1-fpm php7.1-mcrypt php7.1-curl php7.1-cli php7.1-mysql php7.1-gd php7.1-iconv php7.1-xsl php7.1-json php7.1-intl php-pear php-imagick php7.1-dev php7.1-common php7.1-mbstring php7.1-zip php7.1-soap -y
+```bash
+apt install php7.1-fpm php7.1-mcrypt php7.1-curl php7.1-cli php7.1-mysql php7.1-gd php7.1-iconv php7.1-xsl php7.1-json php7.1-intl php-pear php-imagick php7.1-dev php7.1-common php7.1-mbstring php7.1-zip php7.1-soap -y
 ```
 
-After the installation is complete, we will configure the php.ini files for php-fpm and php-cli.
+After the installation is complete, we will configure the `php.ini` files for `php-fpm` and `php-cli`.
 
 Go to the '/etc/php/7.1' directory.
 
-```
+```bash
 cd /etc/php/7.1/
 ```
 
 Edit the php.ini files for php-fpm and php-cli using  [vim](https://www.howtoforge.com/vim-basics).
 
-```
+```bash
 vim fpm/php.inivim cli/php.ini
 ```
 
 Uncomment the 'date.timezone' line and change the value with your own timezone.
 
-```
-date.timezone = Asia/Jakarta
-```
+```bash
+date.timezone = Europe/Zurich
 
 Uncomment the 'cgi.fix_pathinfo' line and change the value to '0'.
 
-```
+```bash
 cgi.fix_pathinfo=0
 ```
 
@@ -347,7 +351,7 @@ Save and exit.
 
 Next, edit the php-fpm pool configuration 'www.conf'.
 
-```
+```nano
 vim fpm/pool.d/www.conf
 ```
 
@@ -580,11 +584,14 @@ server {
     gzip_comp_level 4;
     gzip_min_length 256;
     gzip_proxied expired no-cache no-store private no_last_modified no_etag auth;
-    gzip_types application/atom+xml application/javascript application/json application/ld+json application/manifest+json application/rss+xml application/vnd.geo+json application/vnd.ms-fontobject application/x-font-ttf application/x-web-app-manifest+json application/xhtml+xml application/xml font/opentype image/bmp image/svg+xml image/x-icon text/cache-manifest text/css text/plain text/vcard text/vnd.rim.location.xloc text/vtt text/x-component text/x-cross-domain-policy;
+    gzip_types application/atom+xml application/javascript application/json application/ld+json application/manifest+json 
+    application/rss+xml application/vnd.geo+json application/vnd.ms-fontobject application/x-font-ttf application/x-web- 
+    app-manifest+json application/xhtml+xml application/xml font/opentype image/bmp image/svg+xml image/x-icon text/cache- 
+    manifest text/css text/plain text/vcard text/vnd.rim.location.xloc text/vtt text/x-component text/x-cross-domain-policy;
 
     # Uncomment if your server is built with the ngx_pagespeed module
     # This module is currently not supported.
-    #pagespeed off;
+    # pagespeed off;
 
     location / {
         rewrite ^ /index.php$uri;
@@ -652,15 +659,16 @@ Save and exit.
 
 Enable the virtual host and test the configuration, and make sure there is no error.
 
-```
+```bash
 ln -s /etc/nginx/sites-available/nextcloud /etc/nginx/sites-enabled/nginx -t
 ```
 
 Now restart PHP7.1-FPM service and nginx service using the systemctl command below.
 
-```
+```bash
 systemctl restart nginxsystemctl restart php7.1-fpm
 ```
+
 
 The Nginx virtual host configuration for nextcloud has been created.
 
@@ -672,7 +680,7 @@ In this tutorial, we will turn on the firewall, and we will be using the UFW fir
 
 Enable the ufw firewall.
 
-```
+```bash
 ufw enable
 ```
 
