@@ -10,13 +10,21 @@
 
 * [Git](https://github.com/PageSpeedPlus/ubuntu/wiki/Git)
 * [Security](https://github.com/PageSpeedPlus/ubuntu/wiki/Security)
-  * [Fail2Ban](https://github.com/PageSpeedPlus/ubuntu/wiki/Fail2Ban) 
+  * [Fail2Ban](https://github.com/PageSpeedPlus/ubuntu/wiki/Fail2Ban)
+
+### Hosting Server
+
+* [EasyEngine](https://github.com/PageSpeedPlus/ubuntu/wiki/EasyEngine)
+* [Plesk](https://github.com/PageSpeedPlus/ubuntu/wiki/EasyEngine)
+* [ISPConfig 3](https://github.com/PageSpeedPlus/ubuntu/wiki/ISPConfig-3)
+* [Webinoly](https://github.com/PageSpeedPlus/ubuntu/wiki/Webinoly)
 
 ### CloudFlare
 
 * [Nginx CloudFlare Real IP](https://github.com/PageSpeedPlus/ubuntu/wiki/nginx-cloudflare-real-ip)
 
 ### [Metrics & Benchmarks](https://github.com/PageSpeedPlus/ubuntu/wiki/Metrics-&-Benchmarks)
+
 * **NGiNX**
   * [NGiNX Amplify](https://github.com/PageSpeedPlus/ubuntu/wiki/Metrics-&-Benchmarks#nginx-amplify)
 * **PHP**
