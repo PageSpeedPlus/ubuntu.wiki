@@ -24,7 +24,7 @@
 * [How To Install Nginx on Ubuntu 18.04 [Quickstart]](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-18-04-quickstart)
 
 ### Apache
-* [https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-ubuntu-18-04-quickstart](How To Install the Apache Web Server on Ubuntu 18.04 [Quickstart])
+* [How To Install the Apache Web Server on Ubuntu 18.04 [Quickstart]](https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-ubuntu-18-04-quickstart)
 
 ### MariaDB
 [How To Reset Your MySQL or MariaDB Root Password on Ubuntu 18.04](https://www.digitalocean.com/community/tutorials/how-to-reset-your-mysql-or-mariadb-root-password-on-ubuntu-18-04)
