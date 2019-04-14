@@ -32,4 +32,4 @@
 * **NGiNX**
   * [NGiNX Amplify](https://github.com/PageSpeedPlus/ubuntu/wiki/Metrics-&-Benchmarks#nginx-amplify)
 * **PHP**
-  * [PHP benchmark Script](https://github.com/PageSpeedPlus/ubuntu/wiki/Metrics-&-Benchmarks#php-benchmark-script)
+  * [PHP benchmark Script](https://github.com/PageSpeedPlus/ubuntu/wiki/PHP-Benchmark-Script)
