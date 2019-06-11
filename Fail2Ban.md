@@ -1,5 +1,7 @@
 ![Fail2Ban Logo](http://www.fail2ban.org/fail2ban_logo.png)
 
+**Weitere Links:**
+
 * [Fail2Ban - Offizielle Webseite](http://www.fail2ban.org/wiki/index.php/Main_Page)
 * [Fail2Ban - GitHub](https://github.com/fail2ban/fail2ban)
 
