@@ -34,7 +34,7 @@ fail2ban-client status ee-wordpress
 **Inhalt:**
 * [Fail2ban Filter: nginx HTTP Auth](#Fail2ban-Filter-für-nginx-HTTP-Auth-erstellen)
 * [fail2ban Jail: nginx HTTP Auth](#Erstelle-ein-fail2ban-Jail-für-nginx-HTTP-Auth)
-* [fail2ban Status: nginx HTTP Auth](#Überprüfen-des-nginx-HTTP-Auth-fail2ban-Status)
+* [fail2ban Status: nginx HTTP Auth](#%C3%9Cberpr%C3%BCfen-des-nginx-http-auth-fail2ban-status)
 
 ### Fail2ban Filter für nginx HTTP Auth erstellen
 
