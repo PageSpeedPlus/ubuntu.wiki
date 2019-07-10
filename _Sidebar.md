@@ -21,8 +21,8 @@
 ### NGiNX
 
 * [HTTP Status Code](https://github.com/PageSpeedPlus/ubuntu/wiki/HTTP-Fehlercodes)
-** [403](https://github.com/PageSpeedPlus/ubuntu/wiki/HTTP-Fehlercodes#http-403-fehler--was-tun)
-* * [500](500)
+  * [403](https://github.com/PageSpeedPlus/ubuntu/wiki/HTTP-Fehlercodes#http-403-fehler--was-tun)
+  * [500](https://github.com/PageSpeedPlus/ubuntu/wiki/HTTP-Fehlercodes#http-fehler-500--internal-server-error)
 * [TLS & HTTP/2](https://github.com/PageSpeedPlus/ubuntu/wiki/TLS-&-HTTP-2)
 * [ACME](https://github.com/PageSpeedPlus/ubuntu/wiki/ACME) 
 
