@@ -25,9 +25,6 @@
 
 ### NGiNX
 
-* [HTTP Status Code](https://github.com/PageSpeedPlus/ubuntu/wiki/HTTP-Fehlercodes)
-  * [403](https://github.com/PageSpeedPlus/ubuntu/wiki/HTTP-Fehlercodes#http-403-fehler--was-tun)
-  * [500](https://github.com/PageSpeedPlus/ubuntu/wiki/HTTP-Fehlercodes#http-fehler-500--internal-server-error)
 * [TLS & HTTP/2](https://github.com/PageSpeedPlus/ubuntu/wiki/TLS-&-HTTP-2)
 * [ACME](https://github.com/PageSpeedPlus/ubuntu/wiki/ACME) 
 
@@ -41,3 +38,9 @@
   * [NGiNX Amplify](https://github.com/PageSpeedPlus/ubuntu/wiki/Metrics-&-Benchmarks#nginx-amplify)
 * **PHP**
   * [PHP benchmark Script](https://github.com/PageSpeedPlus/ubuntu/wiki/PHP-Benchmark-Script)
+
+### Debuggen
+
+* [HTTP Status Codes](https://github.com/PageSpeedPlus/ubuntu/wiki/HTTP-Fehlercodes)
+  * [403](https://github.com/PageSpeedPlus/ubuntu/wiki/HTTP-Fehlercodes#http-403-fehler--was-tun)
+  * [500](https://github.com/PageSpeedPlus/ubuntu/wiki/HTTP-Fehlercodes#http-fehler-500--internal-server-error)
