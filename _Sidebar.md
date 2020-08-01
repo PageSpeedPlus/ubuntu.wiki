@@ -3,7 +3,6 @@
   * [WordPress](https://github.com/PageSpeedPlus/wp-code-snippets/wiki)
   * [Web Development](https://github.com/PageSpeedPlus/Web-Development/wiki)
   * [Checklists](https://danielbieli.github.io/checklist/)
-  * [ISPConfig 3](https://github.com/SpeedWP/ispconfig-nginx-pagespeed/wiki)
   * [Android](https://github.com/Digital-Swiss/android/wiki)
 
 ### Installation
